@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>タスク管理アプリ</title>
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #25324b; background: #f5f7fc; line-height: 1.65;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; }
+    button, input, textarea, select { font: inherit; }
+    button { border: 0; border-radius: 9px; padding: 10px 16px; font-weight: 650; cursor: pointer; }
+    button:disabled, input:disabled, textarea:disabled, select:disabled { opacity: .52; cursor: not-allowed; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid #91bdff; outline-offset: 2px; }
+    .site-header { background: #172c52; color: white; }
+    .site-header-inner { max-width: 1100px; margin: auto; padding: 17px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { font-weight: 750; letter-spacing: .02em; }
+    .session { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+    .status-pill { border-radius: 999px; border: 1px solid #88a0c9; padding: 4px 12px; font-size: .81rem; }
+    .button-primary { background: #285ec1; color: white; }
+    .button-outline { background: transparent; border: 1px solid #b8c9e8; color: white; }
+    .button-secondary { background: #e8eef8; color: #214a89; }
+    .button-danger { background: #fff0f0; color: #9d3333; }
+    .container { max-width: 1100px; padding: 32px 24px 64px; margin: auto; }
+    .eyebrow { margin: 0 0 5px; color: #4168a4; font-size: .82rem; font-weight: 750; letter-spacing: .06em; }
+    h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 5px; line-height: 1.3; }
+    h2 { font-size: 1.1rem; margin: 0 0 18px; }
+    p { margin: 0; }
+    .intro { color: #63718a; margin-bottom: 24px; }
+    .notice { padding: 13px 17px; margin-bottom: 24px; border-radius: 10px; background: #ecf3ff; border: 1px solid #c9dcfb; color: #234f91; }
+    .layout { display: grid; grid-template-columns: minmax(270px, 350px) minmax(0, 1fr); gap: 22px; align-items: start; }
+    .panel { background: white; border: 1px solid #e0e7f2; border-radius: 15px; box-shadow: 0 7px 30px #1b34520b; padding: 24px; }
+    label { display: block; margin-bottom: 5px; font-size: .88rem; font-weight: 650; }
+    .field { margin-bottom: 15px; }
+    input, textarea, select { display: block; width: 100%; padding: 10px 12px; background: #fff; color: #25324b; border-radius: 8px; border: 1px solid #c7d1e1; }
+    textarea { min-height: 104px; resize: vertical; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .button-wide { width: 100%; }
+    .small-note { font-size: .81rem; color: #63718a; margin-top: 12px; }
+    .toolbar { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; align-items: end; margin-bottom: 14px; }
+    .toolbar h2 { margin: 0; }
+    .filter { display: flex; align-items: center; gap: 8px; }
+    .filter label { white-space: nowrap; margin: 0; }
+    .filter select { width: auto; }
+    .empty { text-align: center; padding: 55px 18px; border: 1px dashed #c8d6e9; border-radius: 10px; color: #63718a; }
+    .empty-icon { font-size: 2rem; margin-bottom: 7px; }
+    .empty strong { display: block; color: #334967; margin-bottom: 4px; }
+    .footer { color: #718096; font-size: .81rem; margin-top: 25px; }
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; }
+      .site-header-inner { padding: 14px 16px; }
+      .container { padding: 26px 16px 45px; }
+      .panel { padding: 20px; }
+    }
+    @media (max-width: 390px) { .form-row { grid-template-columns: 1fr; } }
+
+    .config-panel { margin-bottom: 22px; }
+    .config-panel summary { cursor: pointer; font-weight: 750; color: #214a89; }
+    .config-panel .small-note { margin: 9px 0 17px; }
+    .config-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+    .config-wide { grid-column: 1 / -1; }
+    .list-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .task-items { display: grid; gap: 12px; }
+    .task-item { border: 1px solid #dce5f3; padding: 15px; border-radius: 10px; }
+    .task-item p { margin: 7px 0; overflow-wrap: anywhere; }
+    .task-item small { color: #64738b; }
+    .task-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+    .task-actions button { font-size: .85rem; padding: 7px 12px; }
+    #cancelEditButton { margin-top: 10px; }
+    .task-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; }
+    .task-heading strong { overflow-wrap: anywhere; }
+    .task-todo, .task-done { padding: 3px 10px; border-radius: 999px; font-size: .77rem; font-weight: 700; }
+    .task-todo { color: #805508; background: #fff4d6; }
+    .task-done { color: #146b3a; background: #dff6e8; }
+    @media (max-width: 760px) { .config-grid { grid-template-columns: 1fr; } .config-wide { grid-column: auto; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <span class="brand">タスク管理</span>
+      <div class="session">
+        <span id="authStatus" class="status-pill">未ログイン</span>
+        <button id="loginButton" class="button-outline" type="button">ログイン</button>
+        <button id="logoutButton" class="button-outline" type="button" disabled hidden>ログアウト</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="eyebrow">SERVERLESS TASK MANAGER</p>
+    <h1>今日のタスクを整理する</h1>
+    <p class="intro">タスクの登録・一覧・編集・完了管理を行う学習用Webアプリです。</p>
+    <div id="appNotice" class="notice" role="status" aria-live="polite">
+      ログイン後、タスクの登録・編集・削除・完了切り替えができます。
+    </div>
+
+    <details id="configPanel" class="panel config-panel" open>
+      <summary>初回設定：CognitoとAPI Gatewayの接続先</summary>
+      <p class="small-note">AWSコンソールから取得した公開設定値を入力してください。パスワードやJWTは入力しません。設定値だけブラウザのsessionStorageに保存します。</p>
+      <div class="config-grid">
+        <div class="field">
+          <label for="cognitoDomain">Cognitoドメイン（https:// から）</label>
+          <input id="cognitoDomain" type="url" spellcheck="false" autocomplete="off" placeholder="https://xxxxx.auth.ap-northeast-1.amazoncognito.com">
+        </div>
+        <div class="field">
+          <label for="clientId">CognitoアプリクライアントID（task-manager-web）</label>
+          <input id="clientId" type="text" spellcheck="false" autocomplete="off" placeholder="CognitoコンソールのクライアントID">
+        </div>
+        <div class="field config-wide">
+          <label for="apiBase">API Gatewayの呼び出しURL（/tasks は付けない）</label>
+          <input id="apiBase" type="url" spellcheck="false" autocomplete="off" placeholder="https://xxxxx.execute-api.ap-northeast-1.amazonaws.com">
+        </div>
+      </div>
+    </details>
+
+    <div class="layout">
+      <section class="panel" aria-labelledby="newTaskHeading">
+        <h2 id="newTaskHeading">新しいタスク</h2>
+        <form id="taskForm">
+          <div class="field">
+            <label for="taskTitle">タイトル（必須・100文字以内）</label>
+            <input id="taskTitle" name="title" type="text" maxlength="100" required disabled placeholder="例：Cognitoの認証を理解する">
+          </div>
+          <div class="field">
+            <label for="taskDescription">説明（任意・1000文字以内）</label>
+            <textarea id="taskDescription" name="description" maxlength="1000" disabled placeholder="タスクの詳細やメモ"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="taskPriority">優先度</label>
+              <select id="taskPriority" name="priority" disabled>
+                <option value="medium" selected>中</option>
+                <option value="high">高</option>
+                <option value="low">低</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="taskDueDate">期限（任意）</label>
+              <input id="taskDueDate" name="dueDate" type="date" disabled>
+            </div>
+          </div>
+          <button id="taskSubmit" class="button-primary button-wide" type="submit" disabled>タスクを登録</button>
+          <button id="cancelEditButton" class="button-secondary button-wide" type="button" hidden>編集を取り消す</button>
+        </form>
+        <p class="small-note">登録はPOST、編集と完了切り替えはPATCH、削除はDELETEでDynamoDBに反映します。現在のAPIでは一度設定した期限の削除はできません（別の日付への変更は可能）。</p>
+      </section>
+
+      <section class="panel" aria-labelledby="taskListHeading">
+        <div class="toolbar">
+          <div class="list-heading">
+            <h2 id="taskListHeading">タスク一覧 <span id="taskCount" aria-label="件数">（0件）</span></h2>
+            <button id="refreshButton" class="button-secondary" type="button" disabled>一覧を更新</button>
+          </div>
+          <div class="filter">
+            <label for="statusFilter">表示</label>
+            <select id="statusFilter" disabled>
+              <option value="all">すべて</option>
+              <option value="todo">未完了</option>
+              <option value="done">完了</option>
+            </select>
+          </div>
+        </div>
+        <div id="taskList" aria-live="polite">
+          <div class="empty">
+            <div class="empty-icon" aria-hidden="true">☑</div>
+            <strong>まだタスクは表示されていません</strong>
+            <p>ログインとAPI接続を設定すると、自分のタスクが表示されます。</p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="footer">学習用アプリ｜CloudFront・S3・Cognito・API Gateway・Lambda・DynamoDB</p>
+  </main>
+  <script src="./app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<mxfile compressed="false">
+  <diagram id="local-compose" name="レシピWebアプリのローカル構成">
+    <mxGraphModel grid="0" page="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="compose" parent="1" vertex="1" value="" style="fillColor=#FFFFFF;strokeColor=#59799D;strokeWidth=1.5;dashed=0;">
+          <mxGeometry as="geometry" x="187" y="101" width="820" height="590" />
+        </mxCell>
+        <mxCell id="network" parent="1" vertex="1" value="" style="fillColor=#F1F7FD;strokeColor=#678DB7;strokeWidth=1.5;dashed=1;">
+          <mxGeometry as="geometry" x="211" y="151" width="772" height="418" />
+        </mxCell>
+        <mxCell id="ops" parent="1" vertex="1" value="" style="fillColor=#E3F3F0;strokeColor=#74A69F;strokeWidth=1.5;dashed=0;">
+          <mxGeometry as="geometry" x="237" y="311" width="442" height="232" />
+        </mxCell>
+        <mxCell id="browser" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#8CA6C1;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="21" y="173" width="146" height="92" />
+        </mxCell>
+        <mxCell id="cli" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;fillColor=#F3FAF8;strokeColor=#74A69F;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="21" y="348" width="146" height="86" />
+        </mxCell>
+        <mxCell id="app" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#6E95BD;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="268" y="186" width="258" height="104" />
+        </mxCell>
+        <mxCell id="bootstrap" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#74A69F;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="268" y="349" width="291" height="54" />
+        </mxCell>
+        <mxCell id="migrate" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#74A69F;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="268" y="411" width="291" height="54" />
+        </mxCell>
+        <mxCell id="manage" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#74A69F;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="268" y="473" width="291" height="54" />
+        </mxCell>
+        <mxCell id="db" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#6E95BD;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="766" y="308" width="192" height="118" />
+        </mxCell>
+        <mxCell id="image" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;fillColor=#F4EDF9;strokeColor=#A28AB5;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="268" y="604" width="291" height="64" />
+        </mxCell>
+        <mxCell id="volume" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;fillColor=#EDF2F8;strokeColor=#8CA6C1;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="766" y="604" width="192" height="64" />
+        </mxCell>
+        <mxCell id="http" source="browser" target="app" parent="1" edge="1" style="noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;endSize=6;strokeColor=#175B9E;strokeWidth=2;dashed=0;dashPattern=5 4;exitX=1.0000000;exitY=0.5000000;exitPerimeter=0;entryX=0.0000000;entryY=0.3173077;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="command" source="cli" target="ops" parent="1" edge="1" style="noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;endSize=6;strokeColor=#00675D;strokeWidth=2;dashed=0;dashPattern=5 4;exitX=1.0000000;exitY=0.5000000;exitPerimeter=0;entryX=0.0000000;entryY=0.3448276;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="query" source="app" target="db" parent="1" edge="1" style="noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;endSize=6;strokeColor=#175B9E;strokeWidth=2;dashed=0;dashPattern=5 4;exitX=1.0000000;exitY=0.3173077;exitPerimeter=0;entryX=0.0000000;entryY=0.2033898;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="700" y="219" />
+              <mxPoint x="700" y="332" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bootstrap-db" source="bootstrap" target="db" parent="1" edge="1" style="noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;endSize=6;strokeColor=#00675D;strokeWidth=2;dashed=0;dashPattern=5 4;exitX=1.0000000;exitY=0.5000000;exitPerimeter=0;entryX=0.0000000;entryY=0.5762712;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="migrate-db" source="migrate" target="db" parent="1" edge="1" style="noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;endSize=6;strokeColor=#00675D;strokeWidth=2;dashed=0;dashPattern=5 4;exitX=1.0000000;exitY=0.5000000;exitPerimeter=0;entryX=0.0000000;entryY=0.7203390;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="720" y="438" />
+              <mxPoint x="720" y="393" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="manage-db" source="manage" target="db" parent="1" edge="1" style="noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;endSize=6;strokeColor=#00675D;strokeWidth=2;dashed=0;dashPattern=5 4;exitX=1.0000000;exitY=0.5000000;exitPerimeter=0;entryX=0.0000000;entryY=0.8644068;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="741" y="500" />
+              <mxPoint x="741" y="410" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="persist" source="db" target="volume" parent="1" edge="1" style="noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;endSize=6;strokeColor=#526378;strokeWidth=2;dashed=0;dashPattern=5 4;exitX=0.5000000;exitY=1.0000000;exitPerimeter=0;entryX=0.5000000;entryY=0.0000000;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="image-app" source="image" target="app" parent="1" edge="1" style="noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;endSize=6;strokeColor=#663F83;strokeWidth=1.55;dashed=1;dashPattern=5 4;exitX=0.0000000;exitY=0.5000000;exitPerimeter=0;entryX=0.0000000;entryY=0.6538462;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="251" y="636" />
+              <mxPoint x="251" y="254" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="image-bootstrap" source="image" target="bootstrap" parent="1" edge="1" style="noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;endSize=6;strokeColor=#663F83;strokeWidth=1.55;dashed=1;dashPattern=5 4;exitX=0.0000000;exitY=0.5000000;exitPerimeter=0;entryX=0.0000000;entryY=0.6666667;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="251" y="636" />
+              <mxPoint x="251" y="385" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="image-migrate" source="image" target="migrate" parent="1" edge="1" style="noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;endSize=6;strokeColor=#663F83;strokeWidth=1.55;dashed=1;dashPattern=5 4;exitX=0.0000000;exitY=0.5000000;exitPerimeter=0;entryX=0.0000000;entryY=0.6666667;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="251" y="636" />
+              <mxPoint x="251" y="447" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="image-manage" source="image" target="manage" parent="1" edge="1" style="noEdgeStyle=1;rounded=0;endArrow=block;endFill=1;endSize=6;strokeColor=#663F83;strokeWidth=1.55;dashed=1;dashPattern=5 4;exitX=0.0000000;exitY=0.5000000;exitPerimeter=0;entryX=0.0000000;entryY=0.6666667;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="251" y="636" />
+              <mxPoint x="251" y="509" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="title" parent="1" vertex="1" value="レシピWebアプリのローカル構成" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=31;fontColor=#18293D;fontStyle=1;">
+          <mxGeometry as="geometry" x="21" y="14" width="880" height="43" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" vertex="1" value="Docker Composeでの通常稼働と管理処理" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=17;fontColor=#425874;fontStyle=0;">
+          <mxGeometry as="geometry" x="22" y="60" width="880" height="24" />
+        </mxCell>
+        <mxCell id="project-label" parent="1" vertex="1" value="Composeプロジェクト  ·  recipe-web-lite" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=16;fontColor=#18293D;fontStyle=1;">
+          <mxGeometry as="geometry" x="207" y="111" width="650" height="25" />
+        </mxCell>
+        <mxCell id="network-label" parent="1" vertex="1" value="Composeネットワーク  ·  recipe-web-lite_default" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=15;fontColor=#175B9E;fontStyle=1;">
+          <mxGeometry as="geometry" x="229" y="155" width="637" height="26" />
+        </mxCell>
+        <mxCell id="ops-label" parent="1" vertex="1" value="ops プロファイル  ·  単発実行" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=16;fontColor=#00675D;fontStyle=1;">
+          <mxGeometry as="geometry" x="260" y="315" width="395" height="28" />
+        </mxCell>
+        <mxCell id="http-label" parent="1" vertex="1" value="HTTP" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=15;fontColor=#175B9E;fontStyle=1;">
+          <mxGeometry as="geometry" x="223" y="193" width="42" height="23" />
+        </mxCell>
+        <mxCell id="select-label" parent="1" vertex="1" value="JDBC / SELECT" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=16;fontColor=#175B9E;fontStyle=1;">
+          <mxGeometry as="geometry" x="561" y="183" width="140" height="27" />
+        </mxCell>
+        <mxCell id="ops-db-label" parent="1" vertex="1" value="JDBC" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=15;fontColor=#00675D;fontStyle=1;">
+          <mxGeometry as="geometry" x="597" y="343" width="74" height="25" />
+        </mxCell>
+        <mxCell id="persist-label" parent="1" vertex="1" value="マウント・保存" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=14;fontColor=#526378;fontStyle=1;">
+          <mxGeometry as="geometry" x="873" y="489" width="117" height="25" />
+        </mxCell>
+        <mxCell id="legend" parent="1" vertex="1" value="紫の破線矢印は共通イメージの利用関係を示します。" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=14;fontColor=#663F83;fontStyle=0;">
+          <mxGeometry as="geometry" x="22" y="701" width="650" height="23" />
+        </mxCell>
+        <mxCell id="browser-label-0" parent="1" vertex="1" value="ブラウザ" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=20;fontColor=#18293D;fontStyle=1;">
+          <mxGeometry as="geometry" x="33" y="183" width="122" height="24" />
+        </mxCell>
+        <mxCell id="browser-label-1" parent="1" vertex="1" value="127.0.0.1:8080" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=15;fontColor=#425874;fontStyle=0;">
+          <mxGeometry as="geometry" x="33" y="207" width="122" height="24" />
+        </mxCell>
+        <mxCell id="browser-label-2" parent="1" vertex="1" value="ホストの公開ポート" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=13;fontColor=#425874;fontStyle=0;">
+          <mxGeometry as="geometry" x="33" y="231" width="122" height="24" />
+        </mxCell>
+        <mxCell id="cli-label-0" parent="1" vertex="1" value="管理者 CLI" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=19;fontColor=#18293D;fontStyle=1;">
+          <mxGeometry as="geometry" x="33" y="355" width="122" height="24" />
+        </mxCell>
+        <mxCell id="cli-label-1" parent="1" vertex="1" value="docker compose run" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=13;fontColor=#00675D;fontStyle=0;">
+          <mxGeometry as="geometry" x="33" y="379" width="122" height="24" />
+        </mxCell>
+        <mxCell id="cli-label-2" parent="1" vertex="1" value="対象サービスを指定" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=13;fontColor=#425874;fontStyle=0;">
+          <mxGeometry as="geometry" x="33" y="403" width="122" height="24" />
+        </mxCell>
+        <mxCell id="app-label-0" parent="1" vertex="1" value="app  ·  通常稼働" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=21;fontColor=#18293D;fontStyle=1;">
+          <mxGeometry as="geometry" x="280" y="202" width="234" height="24" />
+        </mxCell>
+        <mxCell id="app-label-1" parent="1" vertex="1" value="React / Spring Boot" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=16;fontColor=#175B9E;fontStyle=0;">
+          <mxGeometry as="geometry" x="280" y="226" width="234" height="24" />
+        </mxCell>
+        <mxCell id="app-label-2" parent="1" vertex="1" value="閲覧API  ·  DBロール reader" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=15;fontColor=#425874;fontStyle=0;">
+          <mxGeometry as="geometry" x="280" y="250" width="234" height="24" />
+        </mxCell>
+        <mxCell id="bootstrap-label-0" parent="1" vertex="1" value="bootstrap  ·  admin" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=17;fontColor=#18293D;fontStyle=1;">
+          <mxGeometry as="geometry" x="280" y="354" width="267" height="22" />
+        </mxCell>
+        <mxCell id="bootstrap-label-1" parent="1" vertex="1" value="初回のDBロール・権限を準備" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=14;fontColor=#425874;fontStyle=0;">
+          <mxGeometry as="geometry" x="280" y="376" width="267" height="22" />
+        </mxCell>
+        <mxCell id="migrate-label-0" parent="1" vertex="1" value="migrate  ·  owner" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=17;fontColor=#18293D;fontStyle=1;">
+          <mxGeometry as="geometry" x="280" y="416" width="267" height="22" />
+        </mxCell>
+        <mxCell id="migrate-label-1" parent="1" vertex="1" value="Flywayでスキーマ・データを更新" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=14;fontColor=#425874;fontStyle=0;">
+          <mxGeometry as="geometry" x="280" y="438" width="267" height="22" />
+        </mxCell>
+        <mxCell id="manage-label-0" parent="1" vertex="1" value="manage  ·  owner" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=17;fontColor=#18293D;fontStyle=1;">
+          <mxGeometry as="geometry" x="280" y="478" width="267" height="22" />
+        </mxCell>
+        <mxCell id="manage-label-1" parent="1" vertex="1" value="レシピ登録・編集・公開／非公開" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=14;fontColor=#425874;fontStyle=0;">
+          <mxGeometry as="geometry" x="280" y="500" width="267" height="22" />
+        </mxCell>
+        <mxCell id="db-label-0" parent="1" vertex="1" value="db  ·  通常稼働" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=20;fontColor=#18293D;fontStyle=1;">
+          <mxGeometry as="geometry" x="778" y="331" width="168" height="24" />
+        </mxCell>
+        <mxCell id="db-label-1" parent="1" vertex="1" value="PostgreSQL  ·  TCP 5432" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=15;fontColor=#175B9E;fontStyle=0;">
+          <mxGeometry as="geometry" x="778" y="355" width="168" height="24" />
+        </mxCell>
+        <mxCell id="db-label-2" parent="1" vertex="1" value="ホスト側ポート公開なし" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=14;fontColor=#425874;fontStyle=0;">
+          <mxGeometry as="geometry" x="778" y="379" width="168" height="24" />
+        </mxCell>
+        <mxCell id="image-label-0" parent="1" vertex="1" value="共通Dockerイメージ" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=15;fontColor=#663F83;fontStyle=1;">
+          <mxGeometry as="geometry" x="280" y="614" width="267" height="22" />
+        </mxCell>
+        <mxCell id="image-label-1" parent="1" vertex="1" value="recipe-web-lite:0.1.0" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=19;fontColor=#18293D;fontStyle=1;">
+          <mxGeometry as="geometry" x="280" y="636" width="267" height="22" />
+        </mxCell>
+        <mxCell id="volume-label-0" parent="1" vertex="1" value="db-data" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=19;fontColor=#18293D;fontStyle=1;">
+          <mxGeometry as="geometry" x="778" y="614" width="168" height="22" />
+        </mxCell>
+        <mxCell id="volume-label-1" parent="1" vertex="1" value="名前付き永続ボリューム" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;fontFamily=Noto Sans CJK JP;fontSize=14;fontColor=#425874;fontStyle=0;">
+          <mxGeometry as="geometry" x="778" y="636" width="168" height="22" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

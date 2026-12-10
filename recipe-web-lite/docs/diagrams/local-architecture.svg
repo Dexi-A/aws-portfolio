@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1028" height="731" viewBox="0 0 1028 731" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">レシピWebアプリのローカル構成</title>
+  <desc id="svg-desc">ローカルブラウザはappのループバック公開ポートへ接続します。appはreader、bootstrapはadmin、migrateとmanageはownerでPostgreSQLへ接続します。4サービスは同じイメージを使い、PostgreSQLはdb-dataへ保存します。</desc>
+  <defs>
+    <marker id="arrow-0" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#175B9E" />
+    </marker>
+    <marker id="arrow-1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#00675D" />
+    </marker>
+    <marker id="arrow-2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#526378" />
+    </marker>
+    <marker id="arrow-3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#663F83" />
+    </marker>
+  </defs>
+  <rect width="1028" height="731" fill="#FFFFFF" />
+  <rect x="187" y="101" width="820" height="590" fill="#FFFFFF" stroke="#59799D" rx="0" stroke-width="1.5" />
+  <rect x="211" y="151" width="772" height="418" fill="#F1F7FD" stroke="#678DB7" rx="0" stroke-width="1.5" stroke-dasharray="7 5" />
+  <rect x="237" y="311" width="442" height="232" fill="#E3F3F0" stroke="#74A69F" rx="0" stroke-width="1.5" />
+  <polyline id="http" points="167,219 268,219" stroke="#175B9E" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#arrow-0)" />
+  <polyline id="command" points="167,391 237,391" stroke="#00675D" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#arrow-1)" />
+  <polyline id="query" points="526,219 700,219 700,332 766,332" stroke="#175B9E" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#arrow-0)" />
+  <polyline id="bootstrap-db" points="559,376 766,376" stroke="#00675D" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#arrow-1)" />
+  <polyline id="migrate-db" points="559,438 720,438 720,393 766,393" stroke="#00675D" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#arrow-1)" />
+  <polyline id="manage-db" points="559,500 741,500 741,410 766,410" stroke="#00675D" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#arrow-1)" />
+  <polyline id="persist" points="862,426 862,604" stroke="#526378" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#arrow-2)" />
+  <polyline id="image-app" points="268,636 251,636 251,254 268,254" stroke="#663F83" stroke-width="1.55" stroke-linejoin="round" fill="none" marker-end="url(#arrow-3)" stroke-dasharray="5 4" />
+  <polyline id="image-bootstrap" points="268,636 251,636 251,385 268,385" stroke="#663F83" stroke-width="1.55" stroke-linejoin="round" fill="none" marker-end="url(#arrow-3)" stroke-dasharray="5 4" />
+  <polyline id="image-migrate" points="268,636 251,636 251,447 268,447" stroke="#663F83" stroke-width="1.55" stroke-linejoin="round" fill="none" marker-end="url(#arrow-3)" stroke-dasharray="5 4" />
+  <polyline id="image-manage" points="268,636 251,636 251,509 268,509" stroke="#663F83" stroke-width="1.55" stroke-linejoin="round" fill="none" marker-end="url(#arrow-3)" stroke-dasharray="5 4" />
+  <rect x="21" y="173" width="146" height="92" fill="#FFFFFF" stroke="#8CA6C1" rx="8" stroke-width="1.5" />
+  <rect x="21" y="348" width="146" height="86" fill="#F3FAF8" stroke="#74A69F" rx="8" stroke-width="1.5" />
+  <rect x="268" y="186" width="258" height="104" fill="#FFFFFF" stroke="#6E95BD" rx="8" stroke-width="1.5" />
+  <rect x="268" y="349" width="291" height="54" fill="#FFFFFF" stroke="#74A69F" rx="8" stroke-width="1.5" />
+  <rect x="268" y="411" width="291" height="54" fill="#FFFFFF" stroke="#74A69F" rx="8" stroke-width="1.5" />
+  <rect x="268" y="473" width="291" height="54" fill="#FFFFFF" stroke="#74A69F" rx="8" stroke-width="1.5" />
+  <rect x="766" y="308" width="192" height="118" fill="#FFFFFF" stroke="#6E95BD" rx="8" stroke-width="1.5" />
+  <rect x="268" y="604" width="291" height="64" fill="#F4EDF9" stroke="#A28AB5" rx="8" stroke-width="1.5" />
+  <rect x="766" y="604" width="192" height="64" fill="#EDF2F8" stroke="#8CA6C1" rx="8" stroke-width="1.5" />
+  <text id="title" x="21" y="35.5" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="31" fill="#18293D" font-weight="700">レシピWebアプリのローカル構成</text>
+  <text id="subtitle" x="22" y="72" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="17" fill="#425874">Docker Composeでの通常稼働と管理処理</text>
+  <text id="project-label" x="207" y="123.5" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="16" fill="#18293D" font-weight="700">Composeプロジェクト  ·  recipe-web-lite</text>
+  <text id="network-label" x="229" y="168" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="15" fill="#175B9E" font-weight="700">Composeネットワーク  ·  recipe-web-lite_default</text>
+  <text id="ops-label" x="260" y="329" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="16" fill="#00675D" font-weight="700">ops プロファイル  ·  単発実行</text>
+  <text id="http-label" x="223" y="204.5" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="15" fill="#175B9E" font-weight="700">HTTP</text>
+  <text id="select-label" x="561" y="196.5" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="16" fill="#175B9E" font-weight="700">JDBC / SELECT</text>
+  <text id="ops-db-label" x="597" y="355.5" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="15" fill="#00675D" font-weight="700">JDBC</text>
+  <text id="persist-label" x="873" y="501.5" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="14" fill="#526378" font-weight="700">マウント・保存</text>
+  <text id="legend" x="22" y="712.5" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="14" fill="#663F83">紫の破線矢印は共通イメージの利用関係を示します。</text>
+  <text id="browser-label-0" x="33" y="195" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="20" fill="#18293D" font-weight="700">ブラウザ</text>
+  <text id="browser-label-1" x="33" y="219" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="15" fill="#425874">127.0.0.1:8080</text>
+  <text id="browser-label-2" x="33" y="243" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="13" fill="#425874">ホストの公開ポート</text>
+  <text id="cli-label-0" x="33" y="367" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="19" fill="#18293D" font-weight="700">管理者 CLI</text>
+  <text id="cli-label-1" x="33" y="391" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="13" fill="#00675D">docker compose run</text>
+  <text id="cli-label-2" x="33" y="415" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="13" fill="#425874">対象サービスを指定</text>
+  <text id="app-label-0" x="280" y="214" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="21" fill="#18293D" font-weight="700">app  ·  通常稼働</text>
+  <text id="app-label-1" x="280" y="238" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="16" fill="#175B9E">React / Spring Boot</text>
+  <text id="app-label-2" x="280" y="262" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="15" fill="#425874">閲覧API  ·  DBロール reader</text>
+  <text id="bootstrap-label-0" x="280" y="365" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="17" fill="#18293D" font-weight="700">bootstrap  ·  admin</text>
+  <text id="bootstrap-label-1" x="280" y="387" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="14" fill="#425874">初回のDBロール・権限を準備</text>
+  <text id="migrate-label-0" x="280" y="427" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="17" fill="#18293D" font-weight="700">migrate  ·  owner</text>
+  <text id="migrate-label-1" x="280" y="449" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="14" fill="#425874">Flywayでスキーマ・データを更新</text>
+  <text id="manage-label-0" x="280" y="489" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="17" fill="#18293D" font-weight="700">manage  ·  owner</text>
+  <text id="manage-label-1" x="280" y="511" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="14" fill="#425874">レシピ登録・編集・公開／非公開</text>
+  <text id="db-label-0" x="778" y="343" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="20" fill="#18293D" font-weight="700">db  ·  通常稼働</text>
+  <text id="db-label-1" x="778" y="367" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="15" fill="#175B9E">PostgreSQL  ·  TCP 5432</text>
+  <text id="db-label-2" x="778" y="391" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="14" fill="#425874">ホスト側ポート公開なし</text>
+  <text id="image-label-0" x="280" y="625" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="15" fill="#663F83" font-weight="700">共通Dockerイメージ</text>
+  <text id="image-label-1" x="280" y="647" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="19" fill="#18293D" font-weight="700">recipe-web-lite:0.1.0</text>
+  <text id="volume-label-0" x="778" y="625" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="19" fill="#18293D" font-weight="700">db-data</text>
+  <text id="volume-label-1" x="778" y="647" dominant-baseline="central" font-family="Noto Sans CJK JP,sans-serif" font-size="14" fill="#425874">名前付き永続ボリューム</text>
+</svg>

@@ -1,0 +1,34 @@
+
+# Secrets and local environment
+.env*
+**/.env*
+**/*.key
+**/*.pem
+**/*.p12
+**/*.jks
+**/.npmrc
+**/.aws
+
+# Dependencies and build artifacts
+**/node_modules
+**/dist
+**/target
+
+# Git metadata
+.git
+**/.git
+
+# IDE settings
+**/.vscode
+**/.idea
+
+# Documentation and learning materials
+docs/
+learning/
+README.md
+
+# External smoke tests
+tests/
+
+# Logs
+**/*.log

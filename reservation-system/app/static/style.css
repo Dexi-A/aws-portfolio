@@ -1,0 +1,31 @@
+:root{color-scheme:light;font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;background:#f4f6fa;color:#202b3c}
+*{box-sizing:border-box}
+body{margin:0}
+.container{max-width:980px;margin:0 auto;padding:36px 20px}
+.eyebrow{font-weight:700;letter-spacing:.12em;color:#2363ac;font-size:.8rem}
+h1{font-size:2rem;margin:8px 0 6px}
+h2{font-size:1.25rem;margin:0 0 18px}
+header{margin-bottom:24px}
+header p,footer{color:#59687e}
+.panel{background:white;border:1px solid #dfe6f0;border-radius:14px;padding:24px;margin-bottom:20px;box-shadow:0 2px 9px #1b2a3a09}
+form{display:grid;grid-template-columns:1fr 1.3fr 1.5fr;gap:16px;align-items:end}
+label{display:flex;flex-direction:column;gap:8px;font-size:.92rem;font-weight:600}
+input,select{height:42px;padding:8px 10px;border:1px solid #b9c7da;border-radius:8px;font:inherit;width:100%}
+.actions{grid-column:1/-1;display:flex;gap:10px}
+button{background:#175cbc;color:white;border:0;border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer}
+button:hover{filter:brightness(.94)}
+button:disabled{opacity:.5;cursor:default}
+button.secondary{background:#e6edf6;color:#23405f}
+.section-head{display:flex;align-items:center;justify-content:space-between}
+.section-head h2{margin:0}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:16px}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #e8edf4;white-space:nowrap}
+th{font-size:.86rem;color:#586b80}
+td button{margin-right:5px;font-size:.83rem;padding:7px 10px}
+.cancelled{color:#7a8695}
+#message:empty,#list-status:empty{display:none}
+.error{color:#b32e3c}
+.success{color:#16704f}
+footer{font-size:.82rem;text-align:center;margin:32px 0}
+@media(max-width:720px){form{grid-template-columns:1fr}.container{padding:20px 12px}.panel{padding:16px}h1{font-size:1.65rem}}

@@ -1,0 +1,81 @@
+name: recipe-web-lite
+
+services:
+  db:
+    image: postgres:16.16-bookworm@sha256:cd0e9518bda5f2ea667ff84d22795d089720c883f288e215d97ce57437e8ef37
+    platform: linux/amd64
+    environment:
+      POSTGRES_DB: recipelite
+      POSTGRES_USER: recipe_admin
+      POSTGRES_PASSWORD: "${DB_ADMIN_PASSWORD:?required}"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "recipe_admin", "-d", "recipelite"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 30s
+
+  app:
+    image: recipe-web-lite:0.1.0
+    build:
+      context: .
+      dockerfile: Dockerfile
+    platform: linux/amd64
+    pull_policy: never
+    mem_limit: 1g
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      RECIPE_DB_URL: "jdbc:postgresql://db:5432/recipelite?sslmode=disable&connectTimeout=3&socketTimeout=5&logServerErrorDetail=false"
+      RECIPE_DB_USER: recipe_reader
+      RECIPE_DB_PASSWORD: "${DB_READER_PASSWORD:?required}"
+      PORT: "8080"
+      APP_RELEASE: "0.1.0"
+      JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=55.0"
+      AWS_REGION: ap-northeast-1
+
+  bootstrap:
+    image: recipe-web-lite:0.1.0
+    platform: linux/amd64
+    pull_policy: never
+    mem_limit: 1g
+    profiles: ["ops"]
+    command: ["bootstrap"]
+    environment:
+      RECIPE_DB_URL: "jdbc:postgresql://db:5432/recipelite?sslmode=disable&connectTimeout=3&socketTimeout=5&logServerErrorDetail=false"
+      RECIPE_DB_USER: recipe_admin
+      RECIPE_DB_PASSWORD: "${DB_ADMIN_PASSWORD:?required}"
+      RECIPE_OWNER_PASSWORD: "${DB_OWNER_PASSWORD:?required}"
+      RECIPE_READER_PASSWORD: "${DB_READER_PASSWORD:?required}"
+      JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=55.0"
+
+  migrate:
+    image: recipe-web-lite:0.1.0
+    platform: linux/amd64
+    pull_policy: never
+    mem_limit: 1g
+    profiles: ["ops"]
+    command: ["migrate"]
+    environment:
+      RECIPE_DB_URL: "jdbc:postgresql://db:5432/recipelite?sslmode=disable&connectTimeout=3&socketTimeout=5&logServerErrorDetail=false"
+      RECIPE_DB_USER: recipe_owner
+      RECIPE_DB_PASSWORD: "${DB_OWNER_PASSWORD:?required}"
+      JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=55.0"
+
+  manage:
+    image: recipe-web-lite:0.1.0
+    platform: linux/amd64
+    pull_policy: never
+    mem_limit: 1g
+    profiles: ["ops"]
+    command: ["manage"]
+    environment:
+      RECIPE_DB_URL: "jdbc:postgresql://db:5432/recipelite?sslmode=disable&connectTimeout=3&socketTimeout=5&logServerErrorDetail=false"
+      RECIPE_DB_USER: recipe_owner
+      RECIPE_DB_PASSWORD: "${DB_OWNER_PASSWORD:?required}"
+      JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=55.0"
+
+volumes:
+  db-data: {}
